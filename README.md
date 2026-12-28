@@ -123,6 +123,3 @@ Shruti Bhargav
 
 Computer Science Engineering | Full Stack Development
 
-⸻
-
-Built as a personal project to explore AI-powered travel planning and full-stack web development.## Live Demo
