@@ -195,104 +195,54 @@ async function deleteTrip(id: string) {
         </div>
 
         {/* RIGHT PANEL */}
-        <div className="space-y-6">
-          {showHistory ? (
-  <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
-    <div className="flex justify-between items-center mb-6">
-      <h2 className="text-2xl font-bold text-gray-900">My Trips 📚</h2>
+<div className="space-y-6">
+  {showHistory ? (
+    <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-gray-900">
+          My Trips 📚
+        </h2>
 
-      <button
-        onClick={() => setShowHistory(false)}
-        className="text-indigo-600 font-semibold hover:underline"
-      >
-        Back to Planner
-      </button>
-    </div>
-
-    {historyLoading ? (
-      <p className="text-gray-600">Loading your trips...</p>
-    ) : savedTrips.length === 0 ? (
-      <p className="text-gray-600">No saved trips yet. Generate your first travel plan!</p>
-    ) : (
-      <div className="space-y-4">
-        {savedTrips.map((trip) => (
-          <div
-            key={trip._id}
-            className="p-5 rounded-2xl bg-indigo-50 border border-indigo-100"
-          >
-            <h3 className="text-xl font-bold text-gray-900">
-              {trip.destination}
-            </h3>
-            <p className="text-gray-600 mt-2">
-              {trip.startDate} to {trip.endDate}
-            </p>
-            <p className="text-gray-600">
-              Budget: ₹{trip.budget}
-            </p>
-          </div>
-        ))}
+        <button
+          onClick={() => setShowHistory(false)}
+          className="text-indigo-600 font-semibold hover:underline"
+        >
+          Back to Planner
+        </button>
       </div>
-    )}
-  </div>
-) : !plan ? (
-              <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
-                <h2 className="text-2xl font-bold mb-4 text-gray-900">Your Travel Plan 🌍</h2>
-                <div className="grid gap-2 text-gray-700">
-                  <p><strong>Destination:</strong> {plan.destination}</p>
-                  <p><strong>Start Date:</strong> {plan.startDate}</p>
-                  <p><strong>End Date:</strong> {plan.endDate}</p>
-                  <p><strong>Trip Duration:</strong> {plan.days} days</p>
-                  <p><strong>Budget:</strong> ₹{plan.budget}</p>
-                  <p><strong>Interests:</strong> {plan.interests}</p>
-                  <p><strong>Weather:</strong> {plan.weather}</p>
-                </div>
-                <p className="mt-4 text-gray-600">{plan.summary}</p>
-              </div>
 
-              <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
-                <h3 className="text-xl font-bold mb-4 text-gray-900">Day-wise Itinerary</h3>
-                <div className="space-y-3">
-                  {plan.itinerary.length > 0 ? (
-                    plan.itinerary.map((day, i) => (
-                      <div key={i} className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100">{day}</div>
-                    ))
-                  ) : (
-                    <div className="p-4 rounded-2xl bg-red-50 border border-red-100 text-red-600">
-                      Could not generate itinerary properly.
-                    </div>
-                  )}
-                </div>
-              </div>
+      {historyLoading ? (
+        <p className="text-gray-600">Loading your trips...</p>
+      ) : savedTrips.length === 0 ? (
+        <p className="text-gray-600">
+          No saved trips yet. Generate your first travel plan!
+        </p>
+      ) : (
+        <div className="space-y-4">
+          {savedTrips.map((trip) => (
+            <div
+              key={trip._id}
+              className="p-5 rounded-2xl bg-indigo-50 border border-indigo-100"
+            >
+              <h3 className="text-xl font-bold text-gray-900">
+                {trip.destination}
+              </h3>
 
-              <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
-                <h3 className="text-xl font-bold mb-4 text-gray-900">Budget Breakdown 💰</h3>
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-sky-50 p-4 rounded-2xl border border-sky-100">
-                    <p className="text-sm text-gray-500">Stay</p>
-                    <p className="text-lg font-bold">{plan.budgetBreakdown.stay}</p>
-                  </div>
-                  <div className="bg-pink-50 p-4 rounded-2xl border border-pink-100">
-                    <p className="text-sm text-gray-500">Food</p>
-                    <p className="text-lg font-bold">{plan.budgetBreakdown.food}</p>
-                  </div>
-                  <div className="bg-yellow-50 p-4 rounded-2xl border border-yellow-100">
-                    <p className="text-sm text-gray-500">Transport</p>
-                    <p className="text-lg font-bold">{plan.budgetBreakdown.transport}</p>
-                  </div>
-                  <div className="bg-green-50 p-4 rounded-2xl border border-green-100">
-                    <p className="text-sm text-gray-500">Activities</p>
-                    <p className="text-lg font-bold">{plan.budgetBreakdown.activities}</p>
-                  </div>
-                </div>
-              </div>
+              <p className="text-gray-600 mt-2">
+                {trip.startDate} to {trip.endDate}
+              </p>
+
+              <p className="text-gray-600">
+                Budget: ₹{trip.budget}
+              </p>
 
               <div className="flex gap-3 mt-4">
-               <button
-                 onClick={() => viewTrip(trip)}
-                 className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl font-semibold"
+                <button
+                  onClick={() => viewTrip(trip)}
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl font-semibold"
                 >
                   View Trip
-               </button>
+                </button>
 
                 <button
                   onClick={() => deleteTrip(trip._id)}
@@ -300,15 +250,99 @@ async function deleteTrip(id: string) {
                 >
                   Delete
                 </button>
-                </div>
-
-              <div className="bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-2xl rounded-3xl p-6">
-                <h3 className="text-xl font-bold mb-2">Travel Tip ☀️</h3>
-                <p>{plan.tip}</p>
               </div>
-            </>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  ) : !plan ? (
+    <div className="bg-white/80 shadow-2xl rounded-3xl p-8 border border-white min-h-[500px] flex flex-col justify-center">
+      <h2 className="text-2xl font-bold text-gray-900 mb-3">
+        Your smart itinerary will appear here 🌍
+      </h2>
+      <p className="text-gray-600">
+        Fill in your trip details and PlanMate AI will create a personalized travel experience for you.
+      </p>
+    </div>
+  ) : (
+    <>
+      <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
+        <h2 className="text-2xl font-bold mb-4 text-gray-900">
+          Your Travel Plan 🌍
+        </h2>
+
+        <div className="grid gap-2 text-gray-700">
+          <p><strong>Destination:</strong> {plan.destination}</p>
+          <p><strong>Start Date:</strong> {plan.startDate}</p>
+          <p><strong>End Date:</strong> {plan.endDate}</p>
+          <p><strong>Trip Duration:</strong> {plan.days} days</p>
+          <p><strong>Budget:</strong> ₹{plan.budget}</p>
+          <p><strong>Interests:</strong> {plan.interests}</p>
+          <p><strong>Weather:</strong> {plan.weather}</p>
+        </div>
+
+        <p className="mt-4 text-gray-600">{plan.summary}</p>
+      </div>
+
+      <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
+        <h3 className="text-xl font-bold mb-4 text-gray-900">
+          Day-wise Itinerary
+        </h3>
+
+        <div className="space-y-3">
+          {plan.itinerary.length > 0 ? (
+            plan.itinerary.map((day, i) => (
+              <div
+                key={i}
+                className="p-4 rounded-2xl bg-indigo-50 border border-indigo-100"
+              >
+                {day}
+              </div>
+            ))
+          ) : (
+            <div className="p-4 rounded-2xl bg-red-50 border border-red-100 text-red-600">
+              Could not generate itinerary properly.
+            </div>
           )}
         </div>
+      </div>
+
+      <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
+        <h3 className="text-xl font-bold mb-4 text-gray-900">
+          Budget Breakdown 💰
+        </h3>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="bg-sky-50 p-4 rounded-2xl border border-sky-100">
+            <p className="text-sm text-gray-500">Stay</p>
+            <p className="text-lg font-bold">{plan.budgetBreakdown.stay}</p>
+          </div>
+
+          <div className="bg-pink-50 p-4 rounded-2xl border border-pink-100">
+            <p className="text-sm text-gray-500">Food</p>
+            <p className="text-lg font-bold">{plan.budgetBreakdown.food}</p>
+          </div>
+
+          <div className="bg-yellow-50 p-4 rounded-2xl border border-yellow-100">
+            <p className="text-sm text-gray-500">Transport</p>
+            <p className="text-lg font-bold">{plan.budgetBreakdown.transport}</p>
+          </div>
+
+          <div className="bg-green-50 p-4 rounded-2xl border border-green-100">
+            <p className="text-sm text-gray-500">Activities</p>
+            <p className="text-lg font-bold">{plan.budgetBreakdown.activities}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-2xl rounded-3xl p-6">
+        <h3 className="text-xl font-bold mb-2">Travel Tip ☀️</h3>
+        <p>{plan.tip}</p>
+      </div>
+    </>
+  )}
+</div>
       </div>
     </main>
   );
