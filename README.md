@@ -4,7 +4,7 @@ PlanMate AI is an AI-powered travel planning web application that helps users cr
 
 It uses Google’s Gemini AI to generate day-wise travel plans, along with budget breakdowns, weather information and useful travel tips.
 
-LIVE DEMO
+## LIVE DEMO
 [Visit PlanMate AI](https://planmate-1-gs2k.onrender.com)
 
 Features
