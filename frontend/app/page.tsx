@@ -20,6 +20,11 @@ type PlanResponse = {
   weather: string;
 };
 
+type SavedTrip = PlanResponse & {
+  _id: string;
+  createdAt: string;
+};
+
 export default function Home() {
   const [destination, setDestination] = useState("");
   const [startDate, setStartDate] = useState("");
@@ -28,6 +33,64 @@ export default function Home() {
   const [interests, setInterests] = useState("");
   const [plan, setPlan] = useState<PlanResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [savedTrips, setSavedTrips] = useState<SavedTrip[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
+
+
+  async function fetchTrips() {
+  try {
+    setHistoryLoading(true);
+
+    const res = await fetch("https://planmate-l807.onrender.com/trips");
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Could not fetch trips");
+    }
+
+    setSavedTrips(data);
+  } catch (error) {
+    console.error("Error fetching trips:", error);
+    alert("Could not load your trip history.");
+  } finally {
+    setHistoryLoading(false);
+  }
+}
+
+function viewTrip(trip: SavedTrip) {
+  setPlan(trip);
+  setShowHistory(false);
+}
+
+async function deleteTrip(id: string) {
+  const confirmed = window.confirm(
+    "Are you sure you want to delete this trip?"
+  );
+
+  if (!confirmed) return;
+
+  try {
+    const res = await fetch(
+      `https://planmate-l807.onrender.com/trips/${id}`,
+      { method: "DELETE" }
+    );
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Could not delete trip");
+    }
+
+    setSavedTrips((prev) =>
+      prev.filter((trip) => trip._id !== id)
+    );
+  } catch (error) {
+    console.error("Error deleting trip:", error);
+    alert("Could not delete this trip.");
+  }
+}
+  
 
   async function generatePlan() {
     if (!destination || !startDate || !endDate || !budget || !interests) {
@@ -79,6 +142,16 @@ export default function Home() {
             Enter your travel details to get a personalized itinerary, budget breakdown, and travel tips.
           </p>
 
+          <button
+            onClick={async () => {
+             await fetchTrips();
+             setShowHistory(true);
+            }}
+            className="mb-6 w-full border-2 border-indigo-600 text-indigo-600 py-3 rounded-2xl font-semibold hover:bg-indigo-50 transition"
+      >
+            My Trips 📚
+          </button>
+
           <div className="space-y-4">
             <input
               placeholder="Destination (e.g. Goa)"
@@ -123,17 +196,45 @@ export default function Home() {
 
         {/* RIGHT PANEL */}
         <div className="space-y-6">
-          {!plan ? (
-            <div className="bg-white/80 shadow-2xl rounded-3xl p-8 border border-white min-h-[500px] flex flex-col justify-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-3">
-                Your smart itinerary will appear here 🌍
-              </h2>
-              <p className="text-gray-600">
-                Fill in your trip details and PlanMate AI will create a personalized travel experience for you.
-              </p>
-            </div>
-          ) : (
-            <>
+          {showHistory ? (
+  <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
+    <div className="flex justify-between items-center mb-6">
+      <h2 className="text-2xl font-bold text-gray-900">My Trips 📚</h2>
+
+      <button
+        onClick={() => setShowHistory(false)}
+        className="text-indigo-600 font-semibold hover:underline"
+      >
+        Back to Planner
+      </button>
+    </div>
+
+    {historyLoading ? (
+      <p className="text-gray-600">Loading your trips...</p>
+    ) : savedTrips.length === 0 ? (
+      <p className="text-gray-600">No saved trips yet. Generate your first travel plan!</p>
+    ) : (
+      <div className="space-y-4">
+        {savedTrips.map((trip) => (
+          <div
+            key={trip._id}
+            className="p-5 rounded-2xl bg-indigo-50 border border-indigo-100"
+          >
+            <h3 className="text-xl font-bold text-gray-900">
+              {trip.destination}
+            </h3>
+            <p className="text-gray-600 mt-2">
+              {trip.startDate} to {trip.endDate}
+            </p>
+            <p className="text-gray-600">
+              Budget: ₹{trip.budget}
+            </p>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+) : !plan ? (
               <div className="bg-white/80 shadow-2xl rounded-3xl p-6 border border-white">
                 <h2 className="text-2xl font-bold mb-4 text-gray-900">Your Travel Plan 🌍</h2>
                 <div className="grid gap-2 text-gray-700">
@@ -184,6 +285,22 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+
+              <div className="flex gap-3 mt-4">
+               <button
+                 onClick={() => viewTrip(trip)}
+                 className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl font-semibold"
+                >
+                  View Trip
+               </button>
+
+                <button
+                  onClick={() => deleteTrip(trip._id)}
+                  className="flex-1 bg-red-500 hover:bg-red-600 text-white py-2 rounded-xl font-semibold"
+                >
+                  Delete
+                </button>
+                </div>
 
               <div className="bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-2xl rounded-3xl p-6">
                 <h3 className="text-xl font-bold mb-2">Travel Tip ☀️</h3>

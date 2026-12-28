@@ -204,6 +204,21 @@ app.get("/trips", async (req, res) => {
   }
 });
 
+// ---------------- DELETE A TRIP ----------------
+app.delete("/trips/:id", async (req, res) => {
+  try {
+    const deletedTrip = await Trip.findByIdAndDelete(req.params.id);
+
+    if (!deletedTrip) {
+      return res.status(404).json({ error: "Trip not found." });
+    }
+
+    res.json({ message: "Trip deleted successfully." });
+  } catch (error) {
+    res.status(500).json({ error: "Could not delete trip." });
+  }
+});
+
 // ---------------- START SERVER ----------------
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
