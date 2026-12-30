@@ -26,7 +26,7 @@ type SavedTrip = PlanResponse & {
   createdAt: string;
 };
 
-const API_URL = "https://planmate-1-gs2k.onrender.com";
+const API_URL = "https://planmate-l807.onrender.com";
 
 export default function Home() {
   const [destination, setDestination] = useState("");
@@ -536,7 +536,7 @@ export default function Home() {
                   ? "Saving your trip..."
                   : isSaved
                   ? "✓ Trip Saved"
-                  : "Save Trip ❤️"}
+                  : "Save Trip "}
               </button>
 
               {isSaved && (
